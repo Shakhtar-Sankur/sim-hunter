@@ -79,6 +79,10 @@ DeepMind. It was run here on its CPU device.
   parts that are already rigidly joined gives force sensor readings around 1e17:
   [findings/mujoco-warp-redundant-equality](findings/mujoco-warp-redundant-equality), reported as
   [google-deepmind/mujoco_warp#2227](https://github.com/google-deepmind/mujoco_warp/issues/2227).
+- **Newton 1.9.0** (NVIDIA, Google DeepMind and Disney Research) **passes**: 280 random jointed robots, 2,975 checks across its
+  Featherstone, Steel and MuJoCo engines, none above the 32-bit rounding limit
+  ([results](results/newton-1.9.0-articulated.txt)). On the way the tool found, by itself, a fault that was already
+  reported ([newton#5562](https://github.com/newton-physics/newton/issues/5562)): two hinges on one body that are not at right angles.
 
 ## Run
 
