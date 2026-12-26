@@ -22,4 +22,4 @@ and at 1000 m from nan to 1e-4.
 **How it was found.** One of 450 random robots was off by twice the rounding limit (robot 260 in
 [`newton_articulated.py`](../../simhunter/newton_articulated.py)). Tracing it led here; with the fix it is within the limit.
 
-No earlier report was found in the issue tracker. Not yet reported or confirmed.
+Reported as [newton-physics/newton#6266](https://github.com/newton-physics/newton/issues/6266); not yet confirmed by the maintainers.
