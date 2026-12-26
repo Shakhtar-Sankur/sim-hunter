@@ -50,8 +50,9 @@ def momentum(m, d):
     return sum(m.body_mass[i + 1] * d.qvel[6*i:6*i+3] for i in range(3))
 
 
-def one_step(solver, rebuild_qacc=False):
+def one_step(solver, rebuild_qacc=False, tolerance=None):
     m, d = make(solver)
+    if tolerance is not None: m.opt.tolerance = tolerance
     mujoco.mj_forward(m, d)
     p0 = momentum(m, d)
     Mq = np.zeros(m.nv); mujoco.mj_mulM(m, d, Mq, d.qacc)
@@ -70,5 +71,7 @@ if __name__ == "__main__":
         dp, dtr, ncon, niter = one_step(solver)
         print(f"{solver:6s} contacts {ncon}  iterations {niter:3d}  momentum change {np.abs(dp).max():.2e} kg m/s"
               f"   timestep * net residual {np.abs(dtr).max():.2e}")
+    for tol in (1e-10, 1e-12, 1e-15):
+        print(f"CG with tolerance {tol:.0e}: momentum change {np.abs(one_step('CG', tolerance=tol)[0]).max():.2e} kg m/s")
     dp, _, _, _ = one_step("CG", rebuild_qacc=True)
     print(f"CG, qacc rebuilt from qfrc_constraint: momentum change {np.abs(dp).max():.2e} kg m/s")

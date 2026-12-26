@@ -22,12 +22,22 @@ collision tolerance.
 
 ## Status (December 2026)
 
-| simulator | scenes | finding |
-|---|---|---|
-| MuJoCo 4.2.0 (Google DeepMind) | 777 random scenes (free bodies, stacks, colliding clouds; Newton, CG and PGS solvers; Euler, implicit, implicitfast and RK4) | CG can change total linear momentum by about 1e-5 kg m/s in one step when only internal contact forces act; Newton and PGS conserve it to 1e-15. Standalone reproducer and a prototype remedy: [findings/mujoco-cg-momentum](findings/mujoco-cg-momentum). Not yet reported upstream. |
+777 random scenes on MuJoCo 4.2.0 (Google DeepMind): free bodies, stacks and colliding clouds; Newton, CG and PGS
+solvers; Euler, implicit, implicitfast and RK4. 34 checks were flagged. Each was rerun with the solver `tolerance`
+tightened from 1e-8 to 1e-15:
 
-Also seen and not counted as bugs: PGS results depend on the order bodies are listed in (21 of 267 scenes), as expected
-for a Gauss-Seidel sweep that stops at a tolerance; one translation case traced to the documented `ccd_tolerance`.
+| check | flagged | gone with tight tolerance | still open |
+|---|---|---|---|
+| momentum (all CG) | 6 | 6 | 0 |
+| reorder (all PGS) | 21 | 19 | 2 (seeds 161, 550) |
+| translate (CG 3, PGS 2, Newton 1) | 6 | 5 | 1 (seed 9) |
+| rotate (PGS) | 1 | 1 | 0 |
+
+No confirmed bug yet. The three open cases are not explained and are being investigated.
+
+One observation is written up: at its default tolerance CG can change total linear momentum by about 1e-5 kg m/s in one
+step when only internal contact forces act, because the leftover solver error is not a balanced force; Newton and PGS
+conserve it to 1e-15. Reproducer and a prototype remedy: [findings/mujoco-cg-momentum](findings/mujoco-cg-momentum).
 
 Next: articulated robots (joint chains, actuators), exact analytic cases (pendulum period, torque-free top), and the
 same tests on PyBullet, Drake, Genesis and Brax.

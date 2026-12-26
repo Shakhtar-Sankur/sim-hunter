@@ -26,7 +26,21 @@ balanced; the momentum change equals `timestep * sum of the linear parts of r` (
 only on the bodies in contact. The state is taken mid-simulation including `qacc_warmstart`; a cold start gives a much
 smaller error, and two-body contacts did not show it in 1,500 trials.
 
-Tightening `tolerance` and `iterations` does not remove it; tightening `ls_tolerance` reduces it about 1000-fold.
+It is a tolerance effect: `tolerance` controls it, the other solver limits do not (one step, same state):
+
+| CG setting | momentum change (kg m/s) |
+|---|---|
+| defaults (`tolerance` 1e-8) | 1.26e-5 |
+| `tolerance` 1e-10 | 1.23e-6 |
+| `tolerance` 1e-12 | 1.19e-7 |
+| `tolerance` 1e-15 | 1.35e-9 |
+| only `iterations` 10000, or only `ls_tolerance` 1e-12 | 1.26e-5 |
+
+So this is CG working to its default tolerance, not a failure to converge. The MuJoCo documentation already says the
+solve is usually terminated early; the observation here is that the leftover error does not conserve momentum.
+
+Correction, 26 December 2026: the first version of this page said the opposite (that `tolerance` did not help and
+`ls_tolerance` did). That test did not apply the settings to the model.
 
 ## How it was found
 
@@ -37,4 +51,5 @@ In 777 random scenes, momentum checks on zero-gravity colliding clouds flagged 6
 
 Integrate `qacc_smooth + M^-1 qfrc_constraint` instead of the solver's `qacc` (one extra solve with M per step). Internal
 forces then stay balanced by construction: on four flagged scenes the momentum drift fell from up to 1.2e-5 to 1e-15,
-and positions stayed as close to a tightly converged Newton reference as plain CG (or closer).
+while the position error against a tightly converged Newton reference was smaller on two scenes and slightly larger on
+the other two. It restores conservation; it is not shown to be more accurate.
