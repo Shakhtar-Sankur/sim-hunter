@@ -42,15 +42,33 @@ A smaller observation: at its default tolerance CG can change total linear momen
 step when only internal contact forces act, because the leftover solver error is not a balanced force; Newton and PGS
 conserve it to 1e-15. Reproducer and a prototype remedy: [findings/mujoco-cg-momentum](findings/mujoco-cg-momentum).
 
-Next: articulated robots (joint chains, actuators), exact analytic cases (pendulum period, torque-free top), and the
-same tests on PyBullet, Drake, Genesis and Brax.
+Next: joint limits, tendons and closed loops, and the same tests on other simulators.
+
+## Jointed robots
+
+`simhunter/articulated.py` builds random robots (arms, legs, floating bodies; hinge, slide and ball joints; springs,
+dampers, armature, motors, position and velocity servos, gravity compensation) and compares MuJoCo with a separate
+derivation of their motion from Newton-Euler mechanics. The reference reads only the robot's description, and is itself
+tested on a pendulum, a double pendulum and a free-spinning body worked out by hand.
+
+**MuJoCo 4.2.0 passes: 2,000 robots, 38,800 checks, no new defect.** The mass matrix, accelerations, energies, inverse
+dynamics, the motion, force and torque sensors and the implicit integrator agree with the reference; see
+[results/mujoco-4.2.0-articulated.txt](results/mujoco-4.2.0-articulated.txt).
+
+One known limitation shows up clearly. With gravity compensation (`gravcomp`), force and torque sensors leave out the
+compensation force: an arm held up by `gravcomp="1"` reads 9.81 N at its joint, and the same arm held up by the same
+force through `xfrc_applied` reads 0 N. MuJoCo's API notes already say that gravity compensation is "not yet collected",
+so this is not counted as a finding. Those sites are compared without the compensation force and listed separately.
+
+Not covered yet: contacts between robot links, joint limits, tendons and closed loops.
 
 ## Run
 
 ```bash
 pip install mujoco numpy
 python -m simhunter.hunt 0 1000 results.jsonl     # seeds 0-999; flagged scenes are printed and saved in full
-python tests/test_exact.py                         # or: python -m pytest tests
+python -m simhunter.articulated 0 500              # 500 random jointed robots, about a minute
+python tests/test_exact.py && python tests/test_articulated.py
 ```
 
 ## License

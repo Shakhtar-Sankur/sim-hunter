@@ -2,6 +2,7 @@
 import numpy as np
 import mujoco
 
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from simhunter.scenes import random_scene, to_xml, quat_to_mat, quat_mul
 from simhunter.hunt import run, gap, hunt
 
@@ -55,3 +56,8 @@ def test_sliding_sphere_contact_force_matches_hand_solution():
         for solver in ('Newton', 'CG'):
             m, d = repro.solve(solver, vx, vz)
             assert abs(d.efc_force[0] - repro.exact_normal_force(m, d)[0]) < 1e-5
+
+
+if __name__ == '__main__':
+    for name, f in list(globals().items()):
+        if name.startswith('test_'): f(); print('ok', name)

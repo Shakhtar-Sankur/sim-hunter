@@ -1,0 +1,22 @@
+MuJoCo 4.2.0, 2,000 random jointed robots (seeds 0-1999), 38800 checks
+check                                                 worst relative difference   seed  above 1e-8
+mass matrix                                                             2.3e-15   1867           0
+bias force                                                              6.6e-14    676           0
+acceleration                                                            3.0e-13   1816           0
+body positions                                                          1.3e-15    415           0
+kinetic energy                                                          5.0e-15   1867           0
+potential energy                                                        2.6e-13    978           0
+sensor accelerometer                                                    2.8e-13   1790           0
+sensor gyro                                                             6.9e-15    224           0
+sensor velocimeter                                                      1.9e-14    479           0
+sensor force (documented: ignores gravcomp)                             3.2e-12   1419           0
+sensor torque (documented: ignores gravcomp)                            2.2e-11   1419           0
+sensor framelinacc                                                      3.5e-13   1790           0
+sensor frameangacc                                                      1.2e-12   1057           0
+sensor subtreelinvel                                                    9.8e-15   1480           0
+sensor subtreeangmom                                                    4.6e-14    124           0
+sensor force                                                            1.8e-09    681           0
+sensor torque                                                           7.0e-10   1436           0
+inverse dynamics                                                        5.3e-11   1317           0
+implicit step h=0.001                                                   2.5e-13    757           0
+implicit step h=0.02                                                    3.0e-12    757           0
