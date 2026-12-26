@@ -29,13 +29,16 @@ tightened from 1e-8 to 1e-15:
 | check | flagged | gone with tight tolerance | still open |
 |---|---|---|---|
 | momentum (all CG) | 6 | 6 | 0 |
-| reorder (all PGS) | 21 | 19 | 2 (seeds 161, 550) |
-| translate (CG 3, PGS 2, Newton 1) | 6 | 5 | 1 (seed 9) |
+| reorder (all PGS) | 21 | 19 | 2 (seeds 161, 550), explained below |
+| translate (CG 3, PGS 2, Newton 1) | 6 | 5 | 1 (seed 9; also with Newton, from contact depths differing by 1e-9 m) |
 | rotate (PGS) | 1 | 1 | 0 |
 
-No confirmed bug yet. The three open cases are not explained and are being investigated.
+**Main finding: with elliptic friction cones, PGS can get stuck at zero contact force when the solution is not zero**,
+whatever the tolerance. Shown on one sliding sphere against a hand-derived solution, traced to the line of code, with a
+prototype fix: [findings/mujoco-pgs-cone-tip](findings/mujoco-pgs-cone-tip). Not yet reported upstream or confirmed by
+the maintainers.
 
-One observation is written up: at its default tolerance CG can change total linear momentum by about 1e-5 kg m/s in one
+A smaller observation: at its default tolerance CG can change total linear momentum by about 1e-5 kg m/s in one
 step when only internal contact forces act, because the leftover solver error is not a balanced force; Newton and PGS
 conserve it to 1e-15. Reproducer and a prototype remedy: [findings/mujoco-cg-momentum](findings/mujoco-cg-momentum).
 

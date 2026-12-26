@@ -44,3 +44,14 @@ def test_momentum_conserved_with_newton_in_colliding_cloud():
             _, _, _, (p0, p1) = run(s, momentum=True)
             assert np.abs(p1 - p0).max() < 1e-12
             return
+
+
+def test_sliding_sphere_contact_force_matches_hand_solution():
+    """Newton and CG give the hand-derived normal force; PGS is covered in findings/mujoco-pgs-cone-tip."""
+    import os, sys
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'findings', 'mujoco-pgs-cone-tip'))
+    import repro
+    for vx, vz in ((0.5, 0.0), (1.0, 0.2), (2.0, 0.5)):
+        for solver in ('Newton', 'CG'):
+            m, d = repro.solve(solver, vx, vz)
+            assert abs(d.efc_force[0] - repro.exact_normal_force(m, d)[0]) < 1e-5
