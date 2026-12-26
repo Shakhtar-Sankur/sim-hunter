@@ -35,7 +35,7 @@ tightened from 1e-8 to 1e-15:
 
 **Main finding: with elliptic friction cones, PGS can get stuck at zero contact force when the solution is not zero**,
 whatever the tolerance. Shown on one sliding sphere against a hand-derived solution, traced to the line of code, with a
-prototype fix: [findings/mujoco-pgs-cone-tip](findings/mujoco-pgs-cone-tip). Not yet reported upstream or confirmed by
+prototype fix: [findings/mujoco-pgs-cone-tip](findings/mujoco-pgs-cone-tip). Reported as [google-deepmind/mujoco#4247](https://github.com/google-deepmind/mujoco/issues/4247); not yet confirmed by
 the maintainers.
 
 A smaller observation: at its default tolerance CG can change total linear momentum by about 1e-5 kg m/s in one

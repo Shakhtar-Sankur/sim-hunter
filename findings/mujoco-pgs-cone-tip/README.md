@@ -1,6 +1,6 @@
 # MuJoCo 4.2.0: PGS with elliptic cones can get stuck at zero contact force
 
-**Status: found by Sim Hunter, reproduced standalone with a hand-derived solution, not yet reported upstream.** No
+**Status: found by Sim Hunter, reproduced standalone with a hand-derived solution, reported as [google-deepmind/mujoco#4247](https://github.com/google-deepmind/mujoco/issues/4247), not yet confirmed.** No
 matching issue or changelog entry was found; commit e96607583 (in 4.2.0) fixed a different PGS problem, forces outside
 the cone.
 
