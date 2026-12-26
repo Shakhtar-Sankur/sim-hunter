@@ -1,0 +1,7 @@
+mujoco 4.2.0  mujoco_warp 4.2.0
+connect  gap 0.000 m   rows 0 / 3   force z: MuJoCo 1   MuJoCo Warp 1
+connect  gap 0.001 m   rows 0 / 3   force z: MuJoCo 1   MuJoCo Warp -2.632e+15
+connect  gap 0.100 m   rows 0 / 3   force z: MuJoCo 1   MuJoCo Warp -2.632e+17
+weld     gap 0.000 m   rows 0 / 6   force z: MuJoCo 1   MuJoCo Warp 1
+weld     gap 0.001 m   rows 0 / 6   force z: MuJoCo 1   MuJoCo Warp -2.632e+15
+weld     gap 0.100 m   rows 0 / 6   force z: MuJoCo 1   MuJoCo Warp -2.632e+17

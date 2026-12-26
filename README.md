@@ -67,12 +67,25 @@ Neither has been reviewed yet.
 
 Not covered yet: contacts between robot links, joint limits, tendons and closed loops.
 
+## MuJoCo Warp
+
+[MuJoCo Warp](https://github.com/google-deepmind/mujoco_warp) is the GPU version of MuJoCo, by NVIDIA and Google
+DeepMind. It was run here on its CPU device.
+
+- `simhunter/warp_articulated.py` compares it with the same independent reference, with three worlds in each batch.
+  60 robots, 1,680 checks: no difference beyond what 32-bit numbers allow.
+- `simhunter/warp_features.py` mixes rarely combined features at random (tendons, limits, linkages, muscles, fluid drag,
+  actuator types, disabled options) and compares it with MuJoCo. This found one defect: a `connect` or `weld` between two
+  parts that are already rigidly joined gives force sensor readings around 1e17:
+  [findings/mujoco-warp-redundant-equality](findings/mujoco-warp-redundant-equality).
+
 ## Run
 
 ```bash
 pip install mujoco numpy
 python -m simhunter.hunt 0 1000 results.jsonl     # seeds 0-999; flagged scenes are printed and saved in full
 python -m simhunter.articulated 0 500              # 500 random jointed robots, about a minute
+python -m simhunter.warp_features 0 40             # needs: pip install mujoco-warp
 python tests/test_exact.py && python tests/test_articulated.py
 ```
 
