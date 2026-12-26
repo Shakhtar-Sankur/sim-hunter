@@ -77,7 +77,8 @@ DeepMind. It was run here on its CPU device.
 - `simhunter/warp_features.py` mixes rarely combined features at random (tendons, limits, linkages, muscles, fluid drag,
   actuator types, disabled options) and compares it with MuJoCo. This found one defect: a `connect` or `weld` between two
   parts that are already rigidly joined gives force sensor readings around 1e17:
-  [findings/mujoco-warp-redundant-equality](findings/mujoco-warp-redundant-equality).
+  [findings/mujoco-warp-redundant-equality](findings/mujoco-warp-redundant-equality), reported as
+  [google-deepmind/mujoco_warp#2227](https://github.com/google-deepmind/mujoco_warp/issues/2227).
 
 ## Run
 

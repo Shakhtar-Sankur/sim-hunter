@@ -1,7 +1,7 @@
 # MuJoCo Warp: a redundant connect or weld gives huge force sensor readings
 
-**Status:** found by Sim Hunter on 26 December 2026 in mujoco-warp 4.2.0; the same on `main` (f2d09ae, 21 December). No
-earlier report was found in the issue tracker. Not yet confirmed by the maintainers.
+**Status:** found by Sim Hunter on 26 December 2026 in mujoco-warp 4.2.0; the same on `main` (f2d09ae, 21 December). Reported
+as [google-deepmind/mujoco_warp#2227](https://github.com/google-deepmind/mujoco_warp/issues/2227); not yet confirmed by the maintainers.
 
 Body `a` is fixed to the world and weighs 1 N, so the force sensor on it must read 1. A `connect` or `weld` joins it, by
 sites, to another fixed body a short distance away:
