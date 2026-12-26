@@ -1,0 +1,60 @@
+Newton 1.9.0 (mujoco-warp 4.1.0, warp-lang 1.20.1, CPU): Kamino and contacts
+
+1. Kamino against the exact reference (acceleration and joint reactions from rest, PADMM and SCC back ends)
+   292 checks on random jointed robots, 0 above the limit (largest: 0.15 of the allowed difference).
+   Left out because Newton documents them as unsupported: springs on ordinary joints. Robots that combine several axes on
+   one joint at odd angles are refused by Kamino with a clear error.
+     python -m simhunter.newton_kamino 0 25 0 ; python -m simhunter.newton_kamino 100 130 1 ; python -m simhunter.newton_kamino 200 230 2
+
+2. Sliding and rolling on slopes against textbook answers (python -m simhunter.newton_contacts "ENGINE")
+   Kamino padmm box     mu 0.5 slope 20  a =   0.000 (exact  0.000)  spin-up =    0.000 (exact   0.000)  height 0.1000
+   Kamino padmm box     mu 0.3 slope 30  a =   2.356 (exact  2.356)  spin-up =   -0.000 (exact   0.000)  height 0.1000
+   Kamino padmm box     mu 0.0 slope 15  a =   2.539 (exact  2.539)  spin-up =    0.000 (exact   0.000)  height 0.1000
+   Kamino padmm sphere  mu 0.5 slope 20  a =   2.397 (exact  2.397)  spin-up =   23.966 (exact  23.966)  height 0.1000
+   Kamino padmm sphere  mu 0.1 slope 40  a =   5.554 (exact  5.554)  spin-up =   18.787 (exact  18.787)  height 0.1000
+   Kamino padmm sphere  mu 0.0 slope 15  a =   2.539 (exact  2.539)  spin-up =    0.000 (exact   0.000)  height 0.1000
+   Kamino scc   box     mu 0.5 slope 20  a =   0.000 (exact  0.000)  spin-up =    0.000 (exact   0.000)  height 0.1000
+   Kamino scc   box     mu 0.3 slope 30  a =   2.356 (exact  2.356)  spin-up =    0.000 (exact   0.000)  height 0.1000
+   Kamino scc   box     mu 0.0 slope 15  a =   2.539 (exact  2.539)  spin-up =   -0.000 (exact   0.000)  height 0.1000
+   Kamino scc   sphere  mu 0.5 slope 20  a =   2.397 (exact  2.397)  spin-up =   23.966 (exact  23.966)  height 0.1000
+   Kamino scc   sphere  mu 0.1 slope 40  a =   5.554 (exact  5.554)  spin-up =   18.787 (exact  18.787)  height 0.1000
+   Kamino scc   sphere  mu 0.0 slope 15  a =   2.539 (exact  2.539)  spin-up =    0.000 (exact   0.000)  height 0.1000
+   Kamino lox   box     mu 0.5 slope 20  a =   0.000 (exact  0.000)  spin-up =    0.000 (exact   0.000)  height 0.1000
+   Kamino lox   box     mu 0.3 slope 30  a =   2.353 (exact  2.356)  spin-up =   -0.000 (exact   0.000)  height 0.1000
+   Kamino lox   box     mu 0.0 slope 15  a =   2.535 (exact  2.539)  spin-up =    0.000 (exact   0.000)  height 0.1000
+   Kamino lox   sphere  mu 0.5 slope 20  a =   2.367 (exact  2.397)  spin-up =   23.669 (exact  23.966)  height 0.1000
+   Kamino lox   sphere  mu 0.1 slope 40  a =   5.550 (exact  5.554)  spin-up =   18.775 (exact  18.787)  height 0.1000
+   Kamino lox   sphere  mu 0.0 slope 15  a =   2.535 (exact  2.539)  spin-up =    0.000 (exact   0.000)  height 0.1000
+   MuJoCo       box     mu 0.5 slope 20  a =  -0.000 (exact  0.000)  spin-up =   -0.000 (exact   0.000)  height 0.0999
+   MuJoCo       box     mu 0.3 slope 30  a =   2.365 (exact  2.356)  spin-up =    0.194 (exact   0.000)  height 0.1000
+   MuJoCo       box     mu 0.0 slope 15  a =   2.539 (exact  2.539)  spin-up =   -0.000 (exact   0.000)  height 0.0999
+   MuJoCo       sphere  mu 0.5 slope 20  a =   2.394 (exact  2.397)  spin-up =   23.984 (exact  23.966)  height 0.0996
+   MuJoCo       sphere  mu 0.1 slope 40  a =   5.560 (exact  5.554)  spin-up =   18.633 (exact  18.787)  height 0.1002
+   MuJoCo       sphere  mu 0.0 slope 15  a =   2.539 (exact  2.539)  spin-up =    0.002 (exact   0.000)  height 0.0996
+   Steel        box     mu 0.5 slope 20  a =  -0.000 (exact  0.000)  spin-up =   -0.000 (exact   0.000)  height 0.1000
+   Steel        box     mu 0.3 slope 30  a =   2.356 (exact  2.356)  spin-up =   -0.000 (exact   0.000)  height 0.1000
+   Steel        box     mu 0.0 slope 15  a =   2.539 (exact  2.539)  spin-up =   -0.000 (exact   0.000)  height 0.1000
+   Steel        sphere  mu 0.5 slope 20  a =   2.383 (exact  2.397)  spin-up =   23.828 (exact  23.966)  height 0.1000
+   Steel        sphere  mu 0.1 slope 40  a =   5.554 (exact  5.554)  spin-up =   18.415 (exact  18.787)  height 0.1000
+   Steel        sphere  mu 0.0 slope 15  a =   2.539 (exact  2.539)  spin-up =   -0.000 (exact   0.000)  height 0.1000
+   XPBD         box     mu 0.5 slope 20  a =   0.000 (exact  0.000)  spin-up =   -0.000 (exact   0.000)  height 0.1000
+   XPBD         box     mu 0.3 slope 30  a =   2.356 (exact  2.356)  spin-up =   -0.000 (exact   0.000)  height 0.1000
+   XPBD         box     mu 0.0 slope 15  a =   2.539 (exact  2.539)  spin-up =   -0.000 (exact   0.000)  height 0.1000
+   XPBD         sphere  mu 0.5 slope 20  a =   2.397 (exact  2.397)  spin-up =   23.968 (exact  23.966)  height 0.1000
+   XPBD         sphere  mu 0.1 slope 40  a =   5.554 (exact  5.554)  spin-up =   18.788 (exact  18.787)  height 0.1000
+   XPBD         sphere  mu 0.0 slope 15  a =   2.539 (exact  2.539)  spin-up =    0.000 (exact   0.000)  height 0.1000
+
+   Why the small gaps: Steel damps the spin of free bodies by 0.05/s by default; MuJoCo's contacts are soft by design; Kamino's
+   experimental LOX back end stops at its default tolerance, and with a tighter one gives 2.5389 and 2.3965.
+
+3. Random collisions in empty space, no bounce, 0.5 s (python -m simhunter.newton_momentum "ENGINE" 0 25)
+   Total momentum and spin cannot change, and energy cannot rise.
+  Steel          25 scenes   momentum change up to 3.4e-06   spin change up to 3.3e-04   energy peak 1.000 of the start
+  XPBD           25 scenes   momentum change up to 1.4e-06   spin change up to 1.1e-03   energy peak 1.000 of the start
+  MuJoCo         25 scenes   momentum change up to 2.9e-03   spin change up to 9.8e-04   energy peak 1.001 of the start
+  Kamino padmm    4 scenes   momentum change up to 2.9e-07   spin change up to 2.9e-04   energy peak 1.000 of the start
+  Kamino scc      3 scenes   momentum change up to 8.7e-08   spin change up to 2.9e-04   energy peak 1.000 of the start
+  Kamino lox     15 scenes   momentum change up to 5.1e-05   spin change up to 1.4e-03   energy peak 1.000 of the start
+   Changes are relative to the total momentum of the start. The Kamino PADMM and SCC runs are slow on a CPU, so only a few scenes were run.
+   XPBD is run with rigid_contact_con_weighting=False: with the default, momentum changed by up to 11 % in some scenes, as its
+   documentation warns.

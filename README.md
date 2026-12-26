@@ -79,10 +79,12 @@ DeepMind. It was run here on its CPU device.
   parts that are already rigidly joined gives force sensor readings around 1e17:
   [findings/mujoco-warp-redundant-equality](findings/mujoco-warp-redundant-equality), reported as
   [google-deepmind/mujoco_warp#2227](https://github.com/google-deepmind/mujoco_warp/issues/2227).
-- **Newton 1.9.0** (NVIDIA, Google DeepMind and Disney Research) **passes**: 280 random jointed robots, 2,975 checks across its
-  Featherstone, Steel and MuJoCo engines, none above the 32-bit rounding limit
-  ([results](results/newton-1.9.0-articulated.txt)). On the way the tool found, by itself, a fault that was already
-  reported ([newton#5562](https://github.com/newton-physics/newton/issues/5562)): two hinges on one body that are not at right angles.
+- **Newton 1.9.0** (NVIDIA, Google DeepMind and Disney Research) **passes**: no unexplained difference in any test.
+  - 280 random jointed robots, 2,975 checks across its Featherstone, Steel and MuJoCo engines ([results](results/newton-1.9.0-articulated.txt));
+  - its Kamino engine, 292 checks, plus sliding, rolling and collisions in Kamino, Steel, MuJoCo and XPBD
+    ([results](results/newton-1.9.0-contacts-kamino.txt)).
+  - On the way the tool found, by itself, a fault that was already reported
+    ([newton#5562](https://github.com/newton-physics/newton/issues/5562)): two hinges on one body that are not at right angles.
 
 ## Run
 
@@ -92,6 +94,7 @@ python -m simhunter.hunt 0 1000 results.jsonl     # seeds 0-999; flagged scenes 
 python -m simhunter.articulated 0 500              # 500 random jointed robots, about a minute
 python -m simhunter.warp_features 0 40             # needs: pip install mujoco-warp
 python -m simhunter.newton_articulated 0 70 0      # needs: pip install "newton[sim]"
+python -m simhunter.newton_contacts "Steel,XPBD"   # sliding and rolling; newton_momentum and newton_kamino run the same way
 python tests/test_exact.py && python tests/test_articulated.py
 ```
 
