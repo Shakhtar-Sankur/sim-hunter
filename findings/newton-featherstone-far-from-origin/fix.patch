@@ -1,0 +1,34 @@
+diff --git a/newton/_src/solvers/featherstone/kernels.py b/newton/_src/solvers/featherstone/kernels.py
+index 1ff2c58..74fcd98 100644
+--- a/newton/_src/solvers/featherstone/kernels.py
++++ b/newton/_src/solvers/featherstone/kernels.py
+@@ -1369,13 +1369,10 @@ def eval_rigid_id(
+ 
+     solve_origin = wp.vec3()
+     if start < end:
+-        root = start
+-        root_type = joint_type[root]
+-        if root_type == JointType.FREE or root_type == JointType.DISTANCE:
+-            # Floating roots are the numerically sensitive case: translating
+-            # the internal frame to the root COM keeps moment arms small while
+-            # preserving the public COM/world twist and wrench contract.
+-            solve_origin = wp.transform_get_translation(body_q_com[joint_child[root]])
++        # Translating the internal frame to the root COM keeps moment arms small
++        # wherever the articulation stands, while preserving the public COM/world
++        # twist and wrench contract.
++        solve_origin = wp.transform_get_translation(body_q_com[joint_child[start]])
+ 
+     # compute link velocities and coriolis forces in the internal solve frame
+     for i in range(start, end):
+@@ -1555,10 +1552,7 @@ def eval_rigid_id_joint_motion(
+             return
+ 
+     root = articulation_start[art_idx]
+-    solve_origin = wp.vec3()
+-    root_type = joint_type[root]
+-    if root_type == JointType.FREE or root_type == JointType.DISTANCE:
+-        solve_origin = wp.transform_get_translation(body_q_com[joint_child[root]])
++    solve_origin = wp.transform_get_translation(body_q_com[joint_child[root]])
+ 
+     parent = joint_parent[i]
+     X_wpj = joint_X_p[i]

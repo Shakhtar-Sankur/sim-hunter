@@ -21,8 +21,8 @@ Commands (stage 0 plain, 1 springs and dampers, 2 several joints per body):
   python -m simhunter.newton_articulated 3000 3070 2
 
 An earlier run of 450 plain robots (positions, velocities, mass matrix, Featherstone acceleration; 2,250 checks) had one
-value above the limit: robot 260, Featherstone acceleration, 2.0 times the allowed difference. The same robot is right in
-the MuJoCo engine and its mass matrix is right, so this looks like rounding in the 32-bit solve; it was not traced further.
+value above the limit: robot 260, Featherstone acceleration, 2.0 times the allowed difference. Tracing it led to a fault that
+grows with the distance from the world origin: see findings/newton-featherstone-far-from-origin. With the fix it is at 0.5.
 
 Two differences the tool found by itself were already known, and the runs above leave them out:
   - two hinges on one body that are not at right angles turn the body the wrong way (newton-physics/newton#5562);
