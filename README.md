@@ -58,7 +58,12 @@ dynamics, the motion, force and torque sensors and the implicit integrator agree
 One known limitation shows up clearly. With gravity compensation (`gravcomp`), force and torque sensors leave out the
 compensation force: an arm held up by `gravcomp="1"` reads 9.81 N at its joint, and the same arm held up by the same
 force through `xfrc_applied` reads 0 N. MuJoCo's API notes already say that gravity compensation is "not yet collected",
-so this is not counted as a finding. Those sites are compared without the compensation force and listed separately.
+so this is not counted as a finding. Those sites are compared without the compensation force and listed separately. A
+tested implementation is proposed in [google-deepmind/mujoco#4249](https://github.com/google-deepmind/mujoco/issues/4249).
+
+Reading the code for that turned up a separate bug: a negative `gravcomp` is ignored unless some other body has a
+positive one. The fix is submitted as [google-deepmind/mujoco#4248](https://github.com/google-deepmind/mujoco/pull/4248).
+Neither has been reviewed yet.
 
 Not covered yet: contacts between robot links, joint limits, tendons and closed loops.
 
