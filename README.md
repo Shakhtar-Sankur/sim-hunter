@@ -81,7 +81,7 @@ DeepMind. It was run here on its CPU device.
   [google-deepmind/mujoco_warp#2227](https://github.com/google-deepmind/mujoco_warp/issues/2227).
 - **Newton 1.9.0** (NVIDIA, Google DeepMind and Disney Research): one new fault. Its **Featherstone** engine loses accuracy for
   fixed robots that stand away from the world origin: a small arm is 1 % wrong at 10 m, 50 % wrong at 100 m, and gives nan at
-  1 km, while its other engines stay right. Cause found and a fix tested:
+  1 km, while its Steel and MuJoCo engines stay right. Cause found and a fix tested:
   [findings/newton-featherstone-far-from-origin](findings/newton-featherstone-far-from-origin). Everything else tested agrees:
   - 280 random jointed robots, 2,975 checks across its Featherstone, Steel and MuJoCo engines ([results](results/newton-1.9.0-articulated.txt));
   - its Kamino engine, 292 checks, plus sliding, rolling and collisions in Kamino, Steel, MuJoCo and XPBD
