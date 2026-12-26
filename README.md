@@ -91,6 +91,7 @@ pip install mujoco numpy
 python -m simhunter.hunt 0 1000 results.jsonl     # seeds 0-999; flagged scenes are printed and saved in full
 python -m simhunter.articulated 0 500              # 500 random jointed robots, about a minute
 python -m simhunter.warp_features 0 40             # needs: pip install mujoco-warp
+python -m simhunter.newton_articulated 0 70 0      # needs: pip install "newton[sim]"
 python tests/test_exact.py && python tests/test_articulated.py
 ```
 
