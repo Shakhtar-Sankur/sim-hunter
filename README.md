@@ -1,4 +1,8 @@
+<img src="assets/banner.jpg" alt="Sim Hunter: 38,800 physics checks on 2,000 random robots in MuJoCo" width="100%">
+
 # Sim Hunter
+
+By **[Sankur Kundu](https://shakhtar-sankur.github.io)**
 
 Automatic physics-law testing for the simulators robots are trained in.
 
